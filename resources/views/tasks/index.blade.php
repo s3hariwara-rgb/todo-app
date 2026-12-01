@@ -16,6 +16,7 @@
             @error('name')
                 <p class="error">{{ $message }}</p>
             @enderror
+            <input type="date" name="due_date">
         </form>
     </div>
 
@@ -53,6 +54,7 @@
                             @method('DELETE')
                             <button type="submit" class="btn-danger btn-sm">削除</button>
                         </form>
+                        
                     </td>
                 </tr>
             @endforeach
