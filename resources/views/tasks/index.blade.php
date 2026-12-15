@@ -54,6 +54,18 @@
                             @method('DELETE')
                             <button type="submit" class="btn-danger btn-sm">削除</button>
                         </form>
+
+                        @if ($task->due_date)
+                            @if ($task->due_date->isPast())
+                                <span style="color: red;">
+                                    {{ $task->due_date->format('Y-m-d') }}
+                                </span>
+                            @else
+                                 {{ $task->due_date->format('Y-m-d') }}
+                            @endif
+                        @else
+                            期限なし
+                        @endif
                         
                     </td>
                 </tr>

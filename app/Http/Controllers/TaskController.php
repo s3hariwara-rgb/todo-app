@@ -50,6 +50,7 @@ class TaskController extends Controller
         Task::create([
             'name'   => $request->validated('name'),
             'status' => false,
+            'due_date' => $request->due_date,
         ]);
 
         return redirect()
@@ -134,4 +135,5 @@ class TaskController extends Controller
             ->route('tasks.index')
             ->with('message', 'タスクを未完了に戻しました。');
     }
+    
 }

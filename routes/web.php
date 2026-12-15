@@ -19,7 +19,7 @@ Route::get('/', function () {
 });
 
 Route::resource('tasks', TaskController::class)
-    ->only(['index', 'store', 'edit', 'update', 'destroy','up', 'down']);
+    ->only(['index', 'store', 'edit', 'update', 'destroy']);
 
 Route::patch('/tasks/{task}/complete', [TaskController::class, 'complete'])
     ->name('tasks.complete');
